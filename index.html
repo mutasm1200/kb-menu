@@ -1533,9 +1533,11 @@ function applySheetText(t){var r=parseCSV(t);if(r.length<2)return;var h=r[0].map
 function applySheet(cb){var url=(S().sheetCsv||'').trim(),done=false;function fin(){if(!done){done=true;cb()}}
   try{var c=localStorage.getItem('kb-sheet-cache');if(c)applySheetText(c)}catch(e){}
   if(!/^https:\/\/docs\.google\.com\//.test(url)||!window.fetch)return fin();
-  setTimeout(fin,3500);
+  var prev=null;try{prev=localStorage.getItem('kb-sheet-cache')}catch(e){}
+  setTimeout(fin,6000);
   fetch(url+(url.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
-    if(t&&!done){applySheetText(t);try{localStorage.setItem('kb-sheet-cache',t)}catch(e){}}fin()}).catch(fin)}
+    if(!t||t.indexOf('id')<0)return fin();try{localStorage.setItem('kb-sheet-cache',t)}catch(e){}
+    if(!done){applySheetText(t);fin()}else if(t!==prev)location.reload()}).catch(fin)}
 function start(){boot();setInterval(tick,1000);if(/[?&]view=tv\b/.test(location.search))setInterval(function(){if(navigator.onLine!==false)location.reload()},600000)}
 Store.get(KEY).then(function(st){
   try{if(st&&Array.isArray(st.items)&&(+st.updatedAt||0)>DATA.updatedAt)DATA=normalize(st)}catch(e){}
