@@ -1526,11 +1526,16 @@ function parseCSV(t){var rows=[],row=[],f='',q=false;for(var i=0;i<t.length;i++)
   if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
 function applySheetText(t){var r=parseCSV(t);if(r.length<2)return;var h=r[0].map(function(x){return x.trim().toLowerCase()});
   var ci=function(n){return h.indexOf(n)},I=ci('id'),E=ci('name (en)'),A=ci('name (ar)'),P=ci('price (kwd)'),V=ci('show');if(I<0)return;
+  // ?branch=gate|abu: "Price gate"/"Show gate" columns override the main ones when filled
+  var B=(location.search.match(/[?&]branch=(\w+)/i)||[])[1],PB=B?ci('price '+B.toLowerCase()):-1,VB=B?ci('show '+B.toLowerCase()):-1;
+  var cell=function(row,b,m){return b>=0&&String(row[b]||'').trim()?b:m};
   for(var k=1;k<r.length;k++){var it=itemById((r[k][I]||'').trim());if(!it)continue;
     if(E>=0&&r[k][E].trim())it.en=r[k][E].trim();if(A>=0&&r[k][A].trim())it.ar=r[k][A].trim();
-    if(P>=0){var p=parseFloat(String(r[k][P]).replace(',','.'));if(!isNaN(p))it.price=p}
-    if(V>=0){var v=String(r[k][V]).trim().toLowerCase();if(v)it.hidden=!(v==='true'||v==='yes'||v==='نعم'||v==='1')}}}
-function applySheet(cb){var url=(S().sheetCsv||'').trim(),done=false;function fin(){if(!done){done=true;cb()}}
+    var Pk=cell(r[k],PB,P),Vk=cell(r[k],VB,V);
+    if(Pk>=0){var p=parseFloat(String(r[k][Pk]).replace(',','.'));if(!isNaN(p))it.price=p}
+    if(Vk>=0){var v=String(r[k][Vk]).trim().toLowerCase();if(v)it.hidden=!(v==='true'||v==='yes'||v==='نعم'||v==='1')}}}
+function applySheet(cb){var br=(location.search.match(/[?&]branch=(\w+)/i)||[])[1],L={gate:['Gate Mall, 1st floor · Kuwait','جيت مول، الدور الأول · الكويت'],abu:['Abu Al-Hasaniya · Kuwait','أبو الحصانية · الكويت']}[(br||'').toLowerCase()];if(L){S().locationEn=L[0];S().locationAr=L[1]}
+var url=(S().sheetCsv||'').trim(),done=false;function fin(){if(!done){done=true;cb()}}
   try{var c=localStorage.getItem('kb-sheet-cache');if(c)applySheetText(c)}catch(e){}
   if(!/^https:\/\/docs\.google\.com\//.test(url)||!window.fetch)return fin();
   var prev=null;try{prev=localStorage.getItem('kb-sheet-cache')}catch(e){}
