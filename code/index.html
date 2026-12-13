@@ -700,6 +700,14 @@ body .ph-hero{background:#EADFCB!important}
 body .ph-hero *{color:#3E2C21!important;border-color:rgba(62,44,33,.3)!important}
 body .ph-hero .pill{background:rgba(255,255,255,.45)!important;border:1px solid rgba(62,44,33,.25)!important;color:#3E2C21!important}
 body .ph-head{background:#EADFCB!important}
+
+.cc-wrap{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;animation:ccf .25s}
+.cc{position:relative;width:100%;max-width:520px;background:var(--surface,#fff);color:var(--text);border-radius:22px 22px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18);animation:ccu .3s}
+.cc-x{position:absolute;top:10px;inset-inline-end:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.06);font-size:22px;line-height:1;color:inherit}
+.cc-p{margin:4px 0 16px;font-size:16px;line-height:1.6;text-align:center;font-weight:600;padding:0 22px}
+.cc-b{display:block;text-align:center;padding:13px;margin-top:10px;border-radius:14px;border:1.5px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:600;font-size:15px}
+.cc-b.pri{background:var(--teal);color:#fff}
+@keyframes ccu{from{transform:translateY(100%)}to{transform:none}}@keyframes ccf{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body data-theme="dark">
@@ -880,7 +888,7 @@ var T={en:{
 function t(k){var d=T[state.lang]||T.en;return d[k]!=null?d[k]:(T.en[k]!=null?T.en[k]:k)}
 
 /* ============ data ============ */
-var DEF={nameEn:'KB Specialty Coffee',nameAr:'كيف البحار',taglineEn:'Specialty Coffee',taglineAr:'قهوة مختصة',hoursEn:'Open 24/7',hoursAr:'مفتوح ٢٤/٧',locationEn:'',locationAr:'',mapsUrl:'',instagram:'',phone:'',announceOn:false,announceEn:'',announceAr:'',noteEn:'',noteAr:'',currencyEn:'KWD',currencyAr:'د.ك',decimals:3,theme:'light',teal:'#3E2C21',gold:'#B08A5B',defaultLang:'ar',defaultView:'auto',showBoth:true,arabicDigits:false,showPrices:true,cardDesc:true,highlights:true,soldOut:'badge',tvCols:4,tvLayout:'row',photoShape:'land',showClock:true,autoplay:false,rotateSec:15,idleSec:90,phoneLayout:'list',logo:''};
+var DEF={cardOn:false,whatsapp:'',reviewUrl:'',promoEn:'',promoAr:'',nameEn:'KB Specialty Coffee',nameAr:'كيف البحار',taglineEn:'Specialty Coffee',taglineAr:'قهوة مختصة',hoursEn:'Open 24/7',hoursAr:'مفتوح ٢٤/٧',locationEn:'',locationAr:'',mapsUrl:'',instagram:'',phone:'',announceOn:false,announceEn:'',announceAr:'',noteEn:'',noteAr:'',currencyEn:'KWD',currencyAr:'د.ك',decimals:3,theme:'light',teal:'#3E2C21',gold:'#B08A5B',defaultLang:'ar',defaultView:'auto',showBoth:true,arabicDigits:false,showPrices:true,cardDesc:true,highlights:true,soldOut:'badge',tvCols:4,tvLayout:'row',photoShape:'land',showClock:true,autoplay:false,rotateSec:15,idleSec:90,phoneLayout:'list',logo:''};
 var TAGS=['best','signature','new','seasonal','hot','iced','decaf','vegan','spicy'];
 var HL_TAGS=['best','signature','new','seasonal'];
 var TAG_ICON={best:'award',signature:'flask',new:'spark',seasonal:'leaf',hot:'flame',iced:'snow',decaf:'bean',vegan:'leaf',spicy:'fire'};
@@ -1388,7 +1396,7 @@ function tabInfo(){
   return head(t('a_t_info'),t('a_infoSub'))+
    '<div class="acard"><h3>'+ui('store')+t('a_t_info')+'</h3>'+fPair('name',t('a_name'))+fPair('tagline',t('a_tagline'))+fPair('hours',t('a_hours'))+fPair('location',t('a_location'))+
     '<div class="grid3">'+fText('mapsUrl',t('a_maps'),'ltr','https://maps.app.goo.gl/…')+fText('instagram',t('a_ig'),'ltr','@kb')+fText('phone',t('a_phoneN'),'ltr','+965 …')+'</div></div>'+
-   '<div class="acard"><h3>'+ui('spark')+t('a_announce')+'</h3><p class="hint">'+t('a_announceHint')+'</p>'+fToggle('announceOn',t('a_announceOn'))+fPair('announce','',true)+'</div>'+
+   '<div class="acard"><h3>'+ui('spark')+'Customer card · بطاقة الزبون</h3><p class="hint">Shows once on phones only · تظهر مرة على الجوال فقط</p>'+fToggle('cardOn','Show card · إظهار البطاقة')+'<div class="grid3">'+fText('whatsapp','WhatsApp · واتساب','ltr','965XXXXXXXX')+fText('reviewUrl','Google review link · رابط تقييم قوقل','ltr','https://g.page/r/…/review')+fText('instagram',t('a_ig'),'ltr','@code')+'</div>'+fPair('promo','Message · الرسالة',true)+'</div>'+'<div class="acard"><h3>'+ui('spark')+t('a_announce')+'</h3><p class="hint">'+t('a_announceHint')+'</p>'+fToggle('announceOn',t('a_announceOn'))+fPair('announce','',true)+'</div>'+
    '<div class="acard"><h3>'+ui('tag')+t('a_pricing')+'</h3>'+fPair('currency',t('a_currency'))+'<div class="grid2">'+fSelect('decimals',t('a_decimals'),[[0,'0 — 2'],[1,'1 — 1.5'],[2,'2 — 1.50'],[3,'3 — 1.500']])+'</div>'+fPair('note',t('a_note'),true)+'</div>';
 }
 function tabAccount(){
@@ -1556,7 +1564,23 @@ var url=(S().sheetCsv||'').trim(),done=false;function fin(){if(!done){done=true;
   get(url).then(function(t){return ok(t)?t:get(url.replace(/[?&](gid=\d+|single=true)/g,'').replace(/pub&/,'pub?'))}).then(function(t){
     if(!ok(t))return fin();try{localStorage.setItem('code-sheet-cache',t)}catch(e){}
     if(!done){applySheetText(t);fin()}else if(t!==prev)location.reload()}).catch(fin)}
-function start(){boot();setInterval(tick,1000);if(/[?&]view=tv\b/.test(location.search))setInterval(function(){if(navigator.onLine!==false)location.reload()},600000)}
+
+/* Customer card (phone only): Instagram / WhatsApp / Google review + promo text, set from the dashboard */
+function custCard(){
+  var s=S();if(!s.cardOn||/[?&]view=tv\b/.test(location.search)||!matchMedia('(max-width:900px)').matches)return;
+  try{if(sessionStorage.getItem('cc-seen'))return;sessionStorage.setItem('cc-seen','1')}catch(e){}
+  var ar=isAr(),b=[],ig=String(s.instagram||'').replace(/^@/,'').trim(),wa=String(s.whatsapp||'').replace(/[^\d]/g,''),rv=safeUrl(s.reviewUrl);
+  if(rv)b.push([rv,ar?'قيّمنا على قوقل ⭐':'Rate us on Google ⭐',1]);
+  if(ig)b.push(['https://instagram.com/'+encodeURIComponent(ig),ar?'تابعنا على انستجرام':'Follow us on Instagram']);
+  if(wa)b.push(['https://wa.me/'+wa,ar?'تواصل معنا واتساب':'Chat on WhatsApp']);
+  var promo=L('promo');if(!b.length&&!promo)return;
+  var el=document.createElement('div');el.className='cc-wrap';el.setAttribute('dir',ar?'rtl':'ltr');
+  el.innerHTML='<div class="cc"><button class="cc-x" aria-label="close">×</button>'+(promo?'<p class="cc-p">'+esc(promo)+'</p>':'')+
+    b.map(function(x){return '<a class="cc-b'+(x[2]?' pri':'')+'" href="'+esc(x[0])+'" target="_blank" rel="noopener">'+esc(x[1])+'</a>'}).join('')+'</div>';
+  el.addEventListener('click',function(e){if(e.target===el||e.target.classList.contains('cc-x'))el.remove()});
+  setTimeout(function(){document.body.appendChild(el)},1500);
+}
+function start(){boot();custCard();setInterval(tick,1000);if(/[?&]view=tv\b/.test(location.search))setInterval(function(){if(navigator.onLine!==false)location.reload()},600000)}
 Store.get(KEY).then(function(st){
   try{if(st&&Array.isArray(st.items)&&(+st.updatedAt||0)>DATA.updatedAt)DATA=normalize(st)}catch(e){}
   applySheet(start);
