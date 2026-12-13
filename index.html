@@ -713,6 +713,8 @@ html[lang=ar] .ph .card .nm{font-family:'El Messiri',serif;font-size:15.5px!impo
 .soc-rail .soc-i{width:26px!important;height:26px!important;box-shadow:0 2px 6px rgba(0,0,0,.18)!important}
 .soc-rail .soc-i svg{width:14px!important;height:14px!important}
 body.view-tv .soc-rail{display:none}
+
+.pwr{display:block;margin:14px auto 0;text-align:center;font-size:11px;letter-spacing:.04em;color:var(--muted);text-decoration:none;opacity:.8}
 </style>
 </head>
 <body data-theme="dark">
@@ -1087,7 +1089,7 @@ function renderPhone(){
    '<nav class="ph-chips" id="chips">'+cats.map(function(c,k){return '<button type="button" class="chip'+(k===0?' on':'')+'" data-act="jump" data-id="'+c.id+'">'+catIcon(c.icon)+'<span>'+esc(nm(c))+'</span></button>'}).join('')+'</nav>'+
    '<div id="hlWrap">'+(hl.length&&!state.query?hlHTML(hl):'')+'</div>'+
    '<div id="secs">'+sectionsHTML(cats)+'</div>'+
-   '<footer class="ph-foot">'+socialRow()+brand()+(L('note')?'<div class="note">'+esc(L('note'))+'</div>':'')+'<div class="info">'+infoRows(true)+'</div>'+((PWA.prompt||PWA.ios)?'<button type="button" class="staff inst" data-act="install">'+ui('download')+t('install')+'</button><div class="ios-hint hide" id="iosHint">'+t('iosHint')+'</div>':'')+'<button type="button" class="staff" data-act="admin">'+ui('lock')+t('staff')+'</button></footer>'+
+   '<footer class="ph-foot">'+socialRow()+brand()+(L('note')?'<div class="note">'+esc(L('note'))+'</div>':'')+'<div class="info">'+infoRows(true)+'</div>'+((PWA.prompt||PWA.ios)?'<button type="button" class="staff inst" data-act="install">'+ui('download')+t('install')+'</button><div class="ios-hint hide" id="iosHint">'+t('iosHint')+'</div>':'')+'<button type="button" class="staff" data-act="admin">'+ui('lock')+t('staff')+'</button>'+poweredBy()+'</footer>'+
    '</div>';
   app.onscroll=onPhoneScroll;
 }
@@ -1594,6 +1596,10 @@ function socialRail(){
   links.forEach(function(a){a.querySelector('.soc-l').remove();a.setAttribute('aria-label',a.className.replace('k-',''));r.appendChild(a)});
   document.body.appendChild(r);
 }
+
+/* "Powered by" credit line in the phone footer: opens WhatsApp */
+function poweredBy(){var n=String(S().poweredWa||'').replace(/[^\d]/g,'');if(!n)return '';
+  return '<a class="pwr" href="https://wa.me/'+(n.length===8?'965'+n:n)+'" target="_blank" rel="noopener">Powered by <bdi>'+esc(String(S().poweredWa))+'</bdi></a>'}
 function start(){boot();socialRail();setInterval(tick,1000);if(/[?&]view=tv\b/.test(location.search))setInterval(function(){if(navigator.onLine!==false)location.reload()},600000)}
 Store.get(KEY).then(function(st){
   try{if(st&&Array.isArray(st.items)&&(+st.updatedAt||0)>DATA.updatedAt)DATA=normalize(st)}catch(e){}
