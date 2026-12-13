@@ -701,6 +701,12 @@ html[lang=ar] .ph .card .nm{font-family:'El Messiri',serif;font-size:15.5px!impo
 .soc-r a{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:var(--teal);font-size:12px;font-weight:600}
 .soc-i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--teal);background:var(--surface,#fff)}
 .soc-i svg{width:24px;height:24px}
+
+.soc-r a .soc-i{border:0;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.soc-r a.k-star .soc-i{background:#fff;color:#FBBC05;box-shadow:0 0 0 1.5px #E8EAED,0 4px 12px rgba(0,0,0,.08)}
+.soc-r a.k-star .soc-i svg{fill:#FBBC05}
+.soc-r a.k-cam .soc-i{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.soc-r a.k-chat .soc-i{background:#25D366}
 </style>
 </head>
 <body data-theme="dark">
@@ -1570,7 +1576,7 @@ function socialRow(){
   if(wa)b.push(['https://wa.me/'+wa,'chat',ar?'واتساب':'WhatsApp']);
   var promo=L('promo');if(!b.length&&!promo)return '';
   return '<div class="soc">'+(promo?'<p class="soc-p">'+esc(promo)+'</p>':'')+'<div class="soc-r">'+
-    b.map(function(x){return '<a href="'+esc(x[0])+'" target="_blank" rel="noopener"><span class="soc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+I[x[1]]+'</svg></span><span class="soc-l">'+esc(x[2])+'</span></a>'}).join('')+'</div></div>';
+    b.map(function(x){return '<a class="k-'+x[1]+'" href="'+esc(x[0])+'" target="_blank" rel="noopener"><span class="soc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+I[x[1]]+'</svg></span><span class="soc-l">'+esc(x[2])+'</span></a>'}).join('')+'</div></div>';
 }
 function start(){boot();setInterval(tick,1000);if(/[?&]view=tv\b/.test(location.search))setInterval(function(){if(navigator.onLine!==false)location.reload()},600000)}
 Store.get(KEY).then(function(st){
