@@ -1563,5 +1563,20 @@ Store.get(KEY).then(function(st){
 },function(){applySheet(start)});
 })();
 </script>
-<script>document.addEventListener('wheel',function(e){var c=e.target.closest&&e.target.closest('.ph-chips');if(c&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){c.scrollLeft+=(document.documentElement.dir==='rtl'?-1:1)*e.deltaY;e.preventDefault()}},{passive:false});</script></body>
+<script>document.addEventListener('wheel',function(e){var c=e.target.closest&&e.target.closest('.ph-chips');if(c&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){c.scrollLeft+=(document.documentElement.dir==='rtl'?-1:1)*e.deltaY;e.preventDefault()}},{passive:false});</script><script id="idle-video">
+/* Attract screen: full-screen looping video after N idle seconds; first touch hides it */
+(function(){
+  var s={};try{s=JSON.parse(document.getElementById('menu-data').textContent).settings||{}}catch(e){}var src=s.idleVideo;if(!src)return;
+  var wait=(s.idleSec||60)*1000,t,ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#000;display:none;cursor:pointer';
+  ov.innerHTML='<video src="'+src+'" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover"></video>';
+  document.body.appendChild(ov);var vid=ov.firstChild;
+  function show(){ov.style.display='block';try{vid.currentTime=0;vid.play()}catch(e){}}
+  function arm(){clearTimeout(t);t=setTimeout(show,wait)}
+  ov.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();ov.style.display='none';vid.pause();arm()},true);
+  ['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(n){document.addEventListener(n,arm,{passive:true,capture:true})});
+  show();
+})();
+</script>
+</body>
 </html>
